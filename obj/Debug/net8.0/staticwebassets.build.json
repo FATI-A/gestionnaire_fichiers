@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "z/FD83WtoOiHa2MDnecD9XJ3viJJ9aN225XlnfksiE0=",
+  "Source": "GestionnaireFichier",
+  "BasePath": "_content/GestionnaireFichier",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "GestionnaireFichier\\wwwroot",
+      "Source": "GestionnaireFichier",
+      "ContentRoot": "C:\\Users\\Fatihaa\\GestionnaireFichier\\wwwroot\\",
+      "BasePath": "_content/GestionnaireFichier",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Fatihaa\\GestionnaireFichier\\wwwroot\\index.html",
+      "SourceId": "GestionnaireFichier",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Fatihaa\\GestionnaireFichier\\wwwroot\\",
+      "BasePath": "_content/GestionnaireFichier",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}

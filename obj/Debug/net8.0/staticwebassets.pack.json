@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Fatihaa\\GestionnaireFichier\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.GestionnaireFichier.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.GestionnaireFichier.props",
+      "PackagePath": "build\\GestionnaireFichier.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.GestionnaireFichier.props",
+      "PackagePath": "buildMultiTargeting\\GestionnaireFichier.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.GestionnaireFichier.props",
+      "PackagePath": "buildTransitive\\GestionnaireFichier.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

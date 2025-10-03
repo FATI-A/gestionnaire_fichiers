@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login avec Microsoft</title>
+  <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
+</head>
+<body>
+  <h1>Connexion Microsoft</h1>
+  <button id="loginBtn">Se connecter</button>
+  <button id="callApiBtn">Appeler l'API</button>
+  <pre id="result"></pre>
+
+  <script>
+    const msalConfig = {
+      auth: {
+        clientId: "70d4d5e2-404f-4c4c-8d48-33d343380cfb", // ton App ID Azure
+        authority: "https://login.microsoftonline.com/common", // multi-tenant
+        redirectUri: "https://localhost:5501/signin-oidc" // front local
+      }
+    };
+
+    const msalInstance = new msal.PublicClientApplication(msalConfig);
+
+    // Login
+    document.getElementById("loginBtn").onclick = async () => {
+      try {
+        const loginResponse = await msalInstance.loginPopup({
+          scopes: ["api://70d4d5e2-404f-4c4c-8d48-33d343380cfb/access_as_user"]
+        });
+        document.getElementById("result").textContent =
+          "Connecté en tant que : " + loginResponse.account.username;
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Appel API
+    document.getElementById("callApiBtn").onclick = async () => {
+      try {
+        const account = msalInstance.getAllAccounts()[0];
+        if (!account) return alert("Connectez-vous d'abord !");
+
+        const tokenResponse = await msalInstance.acquireTokenSilent({
+          scopes: ["api://70d4d5e2-404f-4c4c-8d48-33d343380cfb/access_as_user"],
+          account: account
+        });
+
+        const response = await fetch("https://localhost:5201/api/test", {
+          headers: { Authorization: "Bearer " + tokenResponse.accessToken }
+        });
+
+        const data = await response.json();
+        document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+  </script>
+</body>
+</html>
